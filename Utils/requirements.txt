@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────
+# AI Meeting Assistant — requirements.txt
+# Python >= 3.9 recommended
+# ─────────────────────────────────────────────
+
+# ── Audio / Video Acquisition ────────────────
+yt-dlp>=2024.4.9                   # Download audio from YouTube URLs
+pydub>=0.25.1                      # Audio file manipulation & format conversion
+ffmpeg-python>=0.2.0               # FFmpeg bindings (ffmpeg binary must also be installed)
+
+# ── Speech-to-Text (local Whisper) ───────────
+openai-whisper>=20231117           # OpenAI Whisper for local transcription
+torch>=2.2.0                       # PyTorch backend for Whisper
+torchaudio>=2.2.0                  # Audio utilities for PyTorch
+
+# ── Translation (Hindi → English) ────────────
+deep-translator>=1.11.4            # Lightweight translation (Google backend, no key needed)
+langdetect>=1.0.9                  # Auto-detect source language before translating
+
+# ── LLM / LangChain LCEL + Mistral ───────────
+langchain>=0.2.0                   # Core LangChain framework & LCEL
+langchain-community>=0.2.0         # Community integrations (loaders, vectorstores, etc.)
+langchain-core>=0.2.0              # LCEL primitives (Runnable, prompts, parsers)
+langchain-mistralai>=0.1.0         # LangChain wrapper for Mistral API
+mistralai>=0.4.0                   # Official Mistral AI Python client
+
+# ── RAG Pipeline ─────────────────────────────
+chromadb>=0.5.0                    # Local vector store for transcript embeddings
+sentence-transformers>=2.7.0       # Hugging Face embeddings (all-MiniLM-L6-v2, etc.)
+transformers>=4.40.0               # Hugging Face model hub
+huggingface-hub>=0.23.0            # Download & cache HF models/tokenisers
+tiktoken>=0.7.0                    # Token counting for text splitters
+
+# ── Streamlit UI ─────────────────────────────
+streamlit>=1.35.0                  # Web UI framework
+streamlit-extras>=0.4.2            # Extra UI components (optional but useful)
+watchdog>=4.0.0                    # Streamlit file-watcher performance boost
+
+# ── PDF & TXT Export ─────────────────────────
+reportlab>=4.2.0                   # Generate PDF reports programmatically
+fpdf2>=2.7.9                       # Lightweight alternative PDF library
+
+# ── Subtitles / Closed Captions ──────────────
+webvtt-py>=0.4.6                   # Parse & generate WebVTT subtitle files
+srt>=3.5.3                         # Parse & generate SRT subtitle files
+
+# ── Utilities ────────────────────────────────
+python-dotenv>=1.0.1               # Load .env files (API keys, config)
+numpy>=1.26.0                      # Numerical ops (Whisper / embeddings dependency)
+pandas>=2.2.0                      # Tabular data handling for action-item tables
+tqdm>=4.66.0                       # Progress bars for long-running tasks
+tenacity>=8.3.0                    # Retry logic for API calls
+pydantic>=2.7.0                    # Data validation (LangChain v0.2 requires v2)
+requests>=2.31.0                   # HTTP calls

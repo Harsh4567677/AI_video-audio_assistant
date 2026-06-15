@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+.env
+*.pyc
+download/
+downloads/
+*.wav
+*.mp3
+*.mp4
+vector_db/
+*.sqlite3
+*.bin
